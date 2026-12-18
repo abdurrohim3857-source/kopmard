@@ -1,0 +1,10 @@
+{
+  "name": "kasir-kopmard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kasir KOPMARD (Koperasi Mardhotullah) \u2014 versi web (Vercel + Supabase)",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {}
+}

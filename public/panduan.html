@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan printer &amp; layar penuh · Kasir KOPMARD</title>
+<style>
+@page{size:A4;margin:14mm}
+body{font-family:system-ui,"Segoe UI",Arial,sans-serif;max-width:820px;margin:0 auto;padding:20px;color:#0f172a;line-height:1.55;font-size:15px}
+h1{color:#14532d;font-size:22px;margin:0 0 4px}h2{color:#14532d;font-size:17px;margin:26px 0 8px;border-bottom:2px solid #dcfce7;padding-bottom:4px}
+.kop{display:flex;gap:14px;align-items:center;border-bottom:3px solid #14532d;padding-bottom:12px;margin-bottom:10px}.kop img{width:70px}
+ol li{margin:6px 0}code,.kode{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:6px;padding:1px 6px;font-family:Consolas,monospace;font-size:13px}
+.kode{display:block;padding:10px;white-space:pre-wrap;word-break:break-all;margin:8px 0}
+.catatan{background:#fef3c7;border-left:4px solid #f5b301;padding:8px 12px;margin:10px 0}
+.alat{position:sticky;top:0;background:#14532d;color:#fff;padding:8px 12px;margin:-20px -20px 14px;display:flex}.alat button{margin-left:auto}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f0fdf4}
+@media print{.alat{display:none}body{padding:0}}
+</style>
+</head>
+<body>
+<div class="alat"><b>Panduan Kasir KOPMARD</b><button onclick="window.print()">Cetak / simpan PDF</button></div>
+<div class="kop"><img src="logo.png" alt=""><div><h1>Panduan pemasangan printer &amp; mode kasir</h1>Kasir KOPMARD · Koperasi Mardhotullah</div></div>
+
+<h2>A. Memasang printer EPPOS RPP02 (USB) di laptop Windows</h2>
+<ol>
+<li>Pasang gulungan kertas thermal 58 mm. Sisi yang mengilap (sisi cetak) menghadap ke <b>atas/luar</b>. Bila nota keluar polos, gulungan terbalik.</li>
+<li>Sambungkan adaptor listrik dan kabel USB ke laptop, lalu nyalakan printer.</li>
+<li>Pasang driver dari CD bawaan atau tautan dari penjual. Biasanya nama printernya <b>POS-58</b> atau <b>EPPOS</b>.</li>
+<li>Buka <b>Settings → Bluetooth &amp; devices → Printers &amp; scanners</b>. Pastikan printer muncul.</li>
+<li>Matikan <b>"Let Windows manage my default printer"</b>, lalu pilih printer EPPOS → <b>Set as default</b>.</li>
+<li>Buka <b>Printing preferences</b> printer itu, lalu atur <b>ukuran kertas 58 mm</b> (biasanya bernama <i>58(48) x 3276 mm</i>, <i>58mm Roll</i>, atau sejenisnya).</li>
+<li>Uji dari Windows: <b>Print test page</b>. Bisa juga dengan mematikan printer, menahan tombol <b>FEED</b> sambil menyalakannya, lalu melepas tombol. Printer akan mencetak halaman uji sendiri.</li>
+</ol>
+
+<h2>B. Uji cetak dari aplikasi</h2>
+<ol>
+<li>Buka aplikasi di Google Chrome dan masuk sebagai Admin.</li>
+<li>Buka menu <b>Pengaturan → Uji cetak nota</b>.</li>
+<li>Pada jendela cetak, pilih printer EPPOS. Di <b>More settings</b> atur <b>Margins: None</b> dan <b>Scale: Default/100</b>, lalu cetak. Chrome akan mengingat pilihan ini.</li>
+<li>Periksa nota: logo, tulisan, dan angka harus jelas dan tidak terpotong di kanan. Bila terlalu ke kanan atau terpotong, ubah ukuran kertas di driver (langkah A.6) lalu uji lagi.</li>
+</ol>
+
+<h2>C. Mode kasir: layar penuh &amp; nota langsung tercetak</h2>
+<p>Mode ini membuka aplikasi <b>layar penuh</b> dan mencetak nota <b>tanpa jendela cetak</b>. Kasir cukup menekan Enter dan nota langsung keluar.</p>
+<ol>
+<li>Klik kanan desktop → <b>New → Shortcut</b>.</li>
+<li>Pada kotak lokasi, tempel teks berikut. Ganti alamatnya dengan alamat aplikasi Anda:
+<span class="kode">"C:\Program Files\Google\Chrome\Application\chrome.exe" --kiosk --kiosk-printing --user-data-dir="C:\KasirKOPMARD" --app=https://ALAMAT-APLIKASI.vercel.app/#kasir</span></li>
+<li>Beri nama <b>Kasir KOPMARD</b>, lalu klik Finish. Bila mau, ganti ikonnya: klik kanan → Properties → Change Icon.</li>
+<li><b>Sebelum pertama kali memakai mode kasir</b>, buat juga shortcut kedua yang <u>sama persis tetapi tanpa</u> <code>--kiosk --kiosk-printing</code>. Buka shortcut kedua ini, login, lalu lakukan <b>Uji cetak</b> seperti bagian B (pilih printer EPPOS, Margins: None). Pengaturan ini tersimpan di folder <code>C:\KasirKOPMARD</code> dan dipakai oleh mode kasir.</li>
+<li>Setelah itu, setiap hari kasir cukup membuka shortcut <b>Kasir KOPMARD</b>.</li>
+<li>Untuk <b>keluar</b> dari mode kasir, tekan <b>Alt + F4</b>.</li>
+</ol>
+<div class="catatan">Di mode kasir, <b>semua</b> cetakan langsung ke printer default (printer nota). Karena itu, laporan A4 dicetak dari Chrome biasa atau dari HP/laptop pengurus, bukan dari mode kasir.</div>
+
+<h2>D. Cara lain untuk layar penuh</h2>
+<table>
+<tr><th>Cara</th><th>Langkah</th></tr>
+<tr><td>Tombol di aplikasi</td><td>Klik tombol <b>⛶</b> di kanan atas. Tekan <b>Esc</b> untuk keluar.</td></tr>
+<tr><td>Tombol keyboard</td><td>Tekan <b>F11</b> di Chrome.</td></tr>
+<tr><td>Pasang sebagai aplikasi</td><td>Di Chrome: menu <b>⋮ → Cast, save, and share → Install page as app</b> (bisa juga lewat ikon pasang di address bar). Akan muncul ikon KOPMARD di desktop yang membuka jendela tanpa address bar. Di HP Android: menu Chrome → <b>Add to Home screen</b>.</td></tr>
+</table>
+
+<h2>E. Pintasan keyboard di layar kasir</h2>
+<table>
+<tr><th>Tombol</th><th>Fungsi</th></tr>
+<tr><td>F2</td><td>Ke kotak cari barang</td></tr>
+<tr><td>Ketik + Enter</td><td>Tambah barang teratas/terpilih ke keranjang. Panah ↑↓ untuk memilih</td></tr>
+<tr><td><code>3*indomie</code></td><td>Tambah langsung 3 buah</td></tr>
+<tr><td>Kode/barcode + Enter</td><td>Langsung masuk keranjang. Siap dipakai bila nanti memakai scanner barcode USB</td></tr>
+<tr><td>F4</td><td>Ubah jumlah/diskon barang terakhir</td></tr>
+<tr><td>F8</td><td>Kosongkan keranjang</td></tr>
+<tr><td>F9</td><td>Bayar. Ketik uang diterima lalu Enter untuk menyimpan dan mencetak</td></tr>
+<tr><td>Enter (setelah tersimpan)</td><td>Transaksi baru</td></tr>
+<tr><td>Esc</td><td>Tutup jendela / batal</td></tr>
+</table>
+
+<h2>F. Perawatan</h2>
+<ul>
+<li>Simpan kertas thermal di tempat sejuk dan kering. Tulisan nota thermal bisa memudar dalam beberapa bulan, tetapi semua transaksi tetap tersimpan di aplikasi dan bisa <b>dicetak ulang</b> dari menu Riwayat.</li>
+<li>Bersihkan kepala printer dengan kapas dan alkohol bila cetakan mulai pudar atau bergaris.</li>
+<li>Unduh <b>cadangan data</b> tiap akhir bulan: Pengaturan → Unduh cadangan Excel.</li>
+</ul>
+</body>
+</html>

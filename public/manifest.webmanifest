@@ -1,0 +1,27 @@
+{
+ "name": "Kasir KOPMARD",
+ "short_name": "KOPMARD",
+ "description": "Aplikasi kasir Koperasi Mardhotullah",
+ "start_url": "/#kasir",
+ "scope": "/",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "background_color": "#14532d",
+ "theme_color": "#14532d",
+ "icons": [
+  {
+   "src": "ikon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
